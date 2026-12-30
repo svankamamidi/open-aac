@@ -1419,13 +1419,12 @@ function reOrderLevel(node) {
     });	  
 
     globalSettings.currentLevel = globalSettings.currentLevel ? globalSettings.currentLevel - 1 : 1;
-    if (globalSettings.parentItem && globalSettings.parentItem !== 'root' && globalSettings.parentItem?.parent){
-      globalSettings.currentItem = tree.find(globalSettings.parentItem.parent + (globalSettings.currentLevel-1)).value; //have to get object because here globalSettings.parentItem.parent is just string
-      globalSettings.parentItem = globalSettings.currentItem.parent;
-    }else{	  
-      globalSettings.currentItem = 'root';//globalSettings.currentItem.parent
-      globalSettings.parentItem = 'root';
-    }    
+    const parent = globalSettings.currentLevel > 1
+      ? tree.find(globalSettings.parentItem.parent + (globalSettings.currentLevel - 1))?.value ?? 'root'
+      : 'root';
+    globalSettings.currentItem = parent;
+    globalSettings.parentItem = parent;
+    globalSettings.currentFolder = parent;
     if (!globalSettings.currentItem || globalSettings.currentItem === 'root'){
       loadSavedLevelsFromCache();
     }else{
